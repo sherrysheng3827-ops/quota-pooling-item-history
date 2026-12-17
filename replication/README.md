@@ -26,7 +26,7 @@ Start with `index.csv`. It maps each main and supporting table or figure to one 
 | `model/` | Figure 2 grid, zero crossings, offline interactive plot and numerical examples for S5, S10 and S14. The model is deterministic. |
 | `quota/` | Table 1, Figure 3, full weeks, common interiors, monthly estimates, forecasts, cluster checks and timing comparisons. |
 | `composition/` | Table 2, Figure 4, composition, hybrid scores, week-level contributions and horizon sensitivities. |
-| `figures/` | Vector versions of Figures S1 and S2. The four main figures are drawn directly from the regenerated CSV files by article_figures.py. No input images are required. |
+| `figures/` | Vector versions of Figures S1 and S2. The four main figures use the regenerated results and weekly aggregates in source. No input images are required. |
 | `aggregate/` | Underlying analysis results from the full run. See `source/README.md` and `source/PROVENANCE.md` for the original file structure, recorded plans and data history. |
 
 ## Definitions and intervals
@@ -45,9 +45,17 @@ The distribution starts from aggregate inputs. It includes the research programs
 
 ## Figures and independent checks
 
-The default run produces all six vector PDFs, along with the offline interactive Figure 2. To make the 800 dpi RGB TIFFs, install Pillow and make the Poppler command pdftoppm available on PATH. Then run the following command using the output folder from the preceding step. The original TIFFs used Arial. Font substitution or a different Poppler version may affect rasterization.
+The default run produces all six vector PDFs, along with the offline interactive Figure 2. To make the 800 dpi RGB TIFFs, install Pillow and pypdfium2 with python -m pip install Pillow pypdfium2. Then run the following command using the output folder from the preceding step. The TIFFs use Arial, Pillow 13.0.0 and pypdfium2 5.13.0. Font substitution or a different PDF renderer may affect rasterization.
 
     python -B article_figures.py --input results --out results/figures --tiff
+
+The source of each mark can be checked as follows.
+
+- Figure 1 maps the 1,200 entries in Figure_1.csv. Figure 2 uses the deterministic grid in model/model.csv and the boundaries in model/roots.csv. The offline HTML explorer retains its own layout.
+- Figure 3b plots the full-week H estimates in quota/Figure_S1_and_forecasts.csv for the four original sources and YOOCHOOSE. The horizontal coordinate is exact. Vertical spacing separates overlapping symbols. Diamonds show source means or the equally weighted mean of the four original sources. No weekly observations are pooled for that summary row.
+- Figure 3c pairs cohorts A and B by date at rate 10 in review/all_weeks.csv inside source/quota.zip. Each fine trace links the two-cohort averages of GS, GC and GP for one of the 20 dates. These columns refer to the common interior. The mean trace and both increments use quota/Figure_3c.csv. The code checks the means before plotting.
+- Figure 4 uses the scenario estimates in composition/Figure_4ab.csv and the contrasts in composition/Figure_4c.csv. Short vertical ticks locate observed weekly shares in source/weekly_audit.csv. Filtering on joint and low selects one record per cohort and week. The observed column supplies the share, independently of the scenario column p. The two rows in panel a identify cohorts D and F.
+- Figure S1 orders full weeks separately by source. Figure S2 shows all 30 scenarios with the archived pointwise 95% intervals for both contrasts. See composition/Figure_S1.csv and composition/Figure_S2.csv.
 
 The two optional checks below also run as part of --full. The first uses integer arithmetic for the theoretical examples. The second verifies key estimates and intervals with separate implementations applied to the archived aggregates.
 
