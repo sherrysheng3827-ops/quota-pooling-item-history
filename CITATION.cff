@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite this replication package when using the analysis programs or aggregate results."
+type: software
+title: "Quota Pooling and the Value of Item History in Customer Screening: Replication Package"
+version: "1.0.0"
+authors:
+  - family-names: Sheng
+    given-names: Shirui
+    affiliation: Chongqing University
+  - family-names: Zhou
+    given-names: Xin
+    affiliation: National University of Defense Technology
+  - family-names: Li
+    given-names: Shuyao
+    affiliation: Shandong University
+  - family-names: Guan
+    given-names: Wenyue
+    affiliation: Yanbian University
+abstract: "Python programs and aggregate inputs for a comparison of the value of item history under different contact quota schedules. Includes checks of the main and supplementary results."
+keywords:
+  - sequential selection
+  - marketing analytics
+  - quota pooling
+  - value of information
